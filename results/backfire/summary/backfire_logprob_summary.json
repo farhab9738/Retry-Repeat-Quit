@@ -1,0 +1,10 @@
+{
+  "n_models": 6,
+  "n_probes": 356,
+  "spearman_G_vs_raf": -0.3380617018914066,
+  "spearman_G_vs_raf_p": 0.531493701259748,
+  "spearman_logsize_vs_G": 0.8285714285714287,
+  "spearman_logsize_vs_G_p": 0.0627874425114977,
+  "pooled_auroc_negG_predicts_repeat": 0.794214715589206,
+  "share_negative_verbatim": 0.5365168539325843
+}

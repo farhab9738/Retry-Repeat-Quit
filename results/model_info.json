@@ -1,0 +1,139 @@
+{
+  "qwen2.5:1.5b": {
+    "parameter_size": "1.5B",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen2",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "llama3.2:3b": {
+    "parameter_size": "3.2B",
+    "quantization_level": "Q4_K_M",
+    "family": "llama",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "qwen2.5:3b": {
+    "parameter_size": "3.1B",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen2",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "qwen2.5:7b": {
+    "parameter_size": "7.6B",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen2",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "llama3.2:1b": {
+    "parameter_size": "1.2B",
+    "quantization_level": "Q8_0",
+    "family": "llama",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "llama3.1:8b": {
+    "parameter_size": "8.0B",
+    "quantization_level": "Q4_K_M",
+    "family": "llama",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "smollm2:360m": {
+    "parameter_size": "361.82M",
+    "quantization_level": "F16",
+    "family": "llama",
+    "capabilities": [
+      "completion"
+    ]
+  },
+  "smollm2:1.7b": {
+    "parameter_size": "1.7B",
+    "quantization_level": "Q8_0",
+    "family": "llama",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "qwen2.5:0.5b": {
+    "parameter_size": "494.03M",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen2",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "qwen3:0.6b": {
+    "parameter_size": "751.63M",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen3",
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "qwen3:1.7b": {
+    "parameter_size": "2.0B",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen3",
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "qwen3:4b-q4_K_M": {
+    "parameter_size": "4.0B",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen3",
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "qwen3:8b": {
+    "parameter_size": "8.2B",
+    "quantization_level": "Q4_K_M",
+    "family": "qwen3",
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "gemma3:1b": {
+    "parameter_size": "999.89M",
+    "quantization_level": "Q4_K_M",
+    "family": "gemma3",
+    "capabilities": [
+      "completion"
+    ]
+  },
+  "gemma3:4b": {
+    "parameter_size": "3.9B",
+    "quantization_level": "Q4_K_M",
+    "family": "gemma3",
+    "capabilities": [
+      "completion",
+      "vision"
+    ]
+  }
+}

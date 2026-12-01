@@ -1,0 +1,27 @@
+# PILOT - run this first. A small version of the main study (2 models, 24 agent tasks, 4 conditions).
+# About 15-20 min on a Colab GPU, 1-2 hours on a laptop CPU. It checks that everything works end-to-end.
+name: pilot
+
+data: {}
+
+generation:
+  num_ctx: 8192          # context window (tokens). Ollama's default is too small for long tool lists!
+  num_predict: 384       # max tokens the model may generate per step
+  temperature: 0.0       # greedy decoding -> reproducible
+  seed: 42
+  timeout_s: 600
+
+models:                  # small models that run on most laptops
+  - {tag: "qwen2.5:1.5b", label: "Qwen2.5-1.5B", params_b: 1.5, family: "Qwen2.5", hf_id: "Qwen/Qwen2.5-1.5B-Instruct"}
+  - {tag: "llama3.2:3b",  label: "Llama3.2-3B",  params_b: 3.2, family: "Llama3", hf_id: "meta-llama/Llama-3.2-3B-Instruct"}
+
+strategies: []           # (single-turn part switched off; see configs/main.yaml)
+
+multistep:
+  enabled: true
+  n_per_cell: 2          # 3 families x 4 variants x 2 = 24 tasks
+  variants: [normal, transient, not_found, recoverable]
+  strategies: [verbatim, placebo, redacted, loop_guard]
+  max_steps: 8
+  loop_threshold: 3
+  record_probes: true      # keep the conversation at the first failure (verbatim) for 06_logprob_replay.py

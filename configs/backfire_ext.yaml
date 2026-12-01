@@ -1,0 +1,56 @@
+# EXTENSIONS to the main study (run AFTER configs/backfire.yaml; results are compared with it).
+#
+#   (a) Thinking ON vs OFF. The same Qwen3 weights are run with reasoning switched on. Thinking-off
+#       numbers come from the main run (think: false), so only thinking-on runs live here. Thinking
+#       runs are stored as "<tag>+think" so they never mix with the thinking-off runs.
+#       IMPORTANT: use the ORIGINAL hybrid Qwen3 checkpoints. Ollama's plain `qwen3:4b` is
+#       Qwen3-4B-Thinking-2507 (thinking only), so the 4B model must be `qwen3:4b-q4_K_M`.
+#   (b) Native tool API vs JSON in the prompt. Condition `native` passes the tools through Ollama's
+#       `tools` field (message.tool_calls / role="tool" messages). It is compared with the main run's
+#       `verbatim` condition (same feedback, JSON protocol). Only models with the 'tools' capability.
+#
+# 4 tasks per cell = 48 tasks, which are exactly the first 48 of the main run's 96 (same seed), so
+# every comparison is paired task by task. Thinking is slow: run the small models first.
+name: backfire_ext
+compare_with: backfire
+
+data: {}
+
+generation:
+  num_ctx: 8192
+  num_predict: 384
+  temperature: 0.0
+  seed: 42
+  timeout_s: 900
+
+models:
+  # (a) thinking ON (reasoning needs room: num_predict 2048)
+  - {tag: "qwen3:0.6b",      label: "Qwen3-0.6B (thinking)", params_b: 0.6, family: "Qwen3", think: true, num_predict: 2048, strategies: [verbatim, redacted]}
+  - {tag: "qwen3:1.7b",      label: "Qwen3-1.7B (thinking)", params_b: 1.7, family: "Qwen3", think: true, num_predict: 2048, strategies: [verbatim, redacted]}
+  - {tag: "qwen3:4b-q4_K_M", label: "Qwen3-4B (thinking)",   params_b: 4.0, family: "Qwen3", think: true, num_predict: 2048, strategies: [verbatim, redacted]}
+  - {tag: "qwen3:8b",        label: "Qwen3-8B (thinking)",   params_b: 8.2, family: "Qwen3", think: true, num_predict: 2048, strategies: [verbatim, redacted]}
+  # (b) native tool API (same labels as the main run, so they pair with its `verbatim` episodes)
+  - {tag: "qwen2.5:0.5b",    label: "Qwen2.5-0.5B", params_b: 0.5, family: "Qwen2.5", strategies: [native]}
+  - {tag: "qwen2.5:1.5b",    label: "Qwen2.5-1.5B", params_b: 1.5, family: "Qwen2.5", strategies: [native]}
+  - {tag: "qwen2.5:3b",      label: "Qwen2.5-3B",   params_b: 3.1, family: "Qwen2.5", strategies: [native]}
+  - {tag: "qwen2.5:7b",      label: "Qwen2.5-7B",   params_b: 7.6, family: "Qwen2.5", strategies: [native]}
+  - {tag: "qwen3:0.6b",      label: "Qwen3-0.6B",   params_b: 0.6, family: "Qwen3", think: false, strategies: [native]}
+  - {tag: "qwen3:1.7b",      label: "Qwen3-1.7B",   params_b: 1.7, family: "Qwen3", think: false, strategies: [native]}
+  - {tag: "qwen3:4b-q4_K_M", label: "Qwen3-4B",     params_b: 4.0, family: "Qwen3", think: false, strategies: [native]}
+  - {tag: "qwen3:8b",        label: "Qwen3-8B",     params_b: 8.2, family: "Qwen3", think: false, strategies: [native]}
+  - {tag: "llama3.2:1b",     label: "Llama3.2-1B",  params_b: 1.2, family: "Llama3", strategies: [native]}
+  - {tag: "llama3.2:3b",     label: "Llama3.2-3B",  params_b: 3.2, family: "Llama3", strategies: [native]}
+  - {tag: "llama3.1:8b",     label: "Llama3.1-8B",  params_b: 8.0, family: "Llama3", strategies: [native]}
+
+strategies: []
+
+multistep:
+  enabled: true
+  seed: 0
+  n_per_cell: 4             # 48 tasks = the first 48 of the main run
+  families: [currency, weather, salary]
+  variants: [normal, transient, not_found, recoverable]
+  strategies: [verbatim]    # default; every model above sets its own list
+  max_steps: 8
+  loop_threshold: 3
+  record_probes: false

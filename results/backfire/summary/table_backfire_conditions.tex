@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Condition & RAF & $\Delta$RAF [95\% CI] & Retry (transient) & Fix (recov.) & Success & $\Delta$Success & Latency $\times$ \\
+\midrule
+Verbatim (standard) & 27.2 & n/a & 22.4 & 66.2 & 38.1 & n/a & 1.00 \\
+Placebo error & 35.1 & +7.5 [+4.1, +11.0] & 19.9 & 17.4 & 28.5 & -9.6* & 0.97 \\
+Redacted call & 22.3 & -5.0 [-8.6, -1.2] & 33.5 & 60.9 & 39.1 & +1.0 & 0.68 \\
+No-repeat rule & 26.0 & +3.3 [+0.3, +6.1] & 29.6 & 61.2 & 38.2 & +0.3 & 0.94 \\
+Loop guard & 28.5 & +1.0 [+0.0, +2.2] & 22.5 & 63.1 & 38.4 & +0.3 & 0.97 \\
+Redacted + guard & 22.9 & -4.1 [-7.7, -0.4] & 33.6 & 62.1 & 36.7 & -1.4 & 0.71 \\
+\bottomrule
+\end{tabular}

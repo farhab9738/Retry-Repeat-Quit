@@ -1,0 +1,19 @@
+# PROMPT SENSITIVITY - are the conclusions stable across 3 paraphrased prompt templates?
+name: prompts
+
+data:
+  seed: 0
+  per_category: {simple_python: 30, multiple: 30, parallel: 20, irrelevance: 30, live_simple: 20, live_multiple: 20}
+
+generation: {num_ctx: 8192, num_predict: 512, temperature: 0.0, seed: 42, timeout_s: 600}
+
+models:
+  - {tag: "qwen2.5:3b",  label: "Qwen2.5-3B"}
+  - {tag: "llama3.2:3b", label: "Llama3.2-3B"}
+  - {tag: "qwen3:4b-q4_K_M",    label: "Qwen3-4B", think: false}
+  - {tag: "gemma3:4b",   label: "Gemma3-4B"}
+
+strategies: [baseline, constrained_strict, retry]
+templates: [0, 1, 2]
+max_retries: 2
+multistep: {enabled: false}

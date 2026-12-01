@@ -1,0 +1,2 @@
+# Keep every file byte for byte (no line-ending conversion), so SHA256SUMS stays valid on every OS.
+* -text

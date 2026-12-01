@@ -1,0 +1,9 @@
+kind,next_action,share
+invalid,stopped,0.5
+invalid,exact_repeat,0.375
+invalid,other_tool,0.125
+not_found,stopped,0.9
+not_found,exact_repeat,0.1
+recoverable,same_tool_new_args,0.6
+recoverable,stopped,0.4
+transient,stopped,1.0

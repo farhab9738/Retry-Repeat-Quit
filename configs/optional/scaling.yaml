@@ -1,0 +1,31 @@
+# TOOL-SET SCALING - what happens when the right tool is hidden among 8 / 16 / 32 tools,
+# chosen either at random or because they look similar (TF-IDF nearest neighbours)?
+name: scaling
+
+data:
+  seed: 0
+  scaling:
+    enabled: true
+    base_per_category: {simple_python: 20, multiple: 20, live_simple: 20}
+    sizes: [8, 16, 32]
+    kinds: [random, similar]
+    max_similarity: 0.5     # distractors more similar than this are excluded (near-duplicates = ambiguous task)
+    include_original: true
+
+generation:
+  num_ctx: 16384            # 32 tools need a long context
+  num_predict: 512
+  temperature: 0.0
+  seed: 42
+  timeout_s: 900
+
+models:
+  - {tag: "qwen2.5:3b",  label: "Qwen2.5-3B"}
+  - {tag: "qwen2.5:7b",  label: "Qwen2.5-7B"}
+  - {tag: "llama3.2:3b", label: "Llama3.2-3B"}
+  - {tag: "qwen3:4b-q4_K_M",    label: "Qwen3-4B", think: false}
+
+strategies: [baseline, constrained_strict, retry]
+templates: [0]
+max_retries: 2
+multistep: {enabled: false}

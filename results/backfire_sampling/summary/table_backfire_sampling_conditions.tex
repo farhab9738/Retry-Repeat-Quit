@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Condition & RAF & $\Delta$RAF [95\% CI] & Retry (transient) & Fix (recov.) & Success & $\Delta$Success & Latency $\times$ \\
+\midrule
+Verbatim (standard) & 21.9 & n/a & 21.5 & 96.8 & 62.5 & n/a & 1.00 \\
+Redacted call & 36.0 & +14.9 [+8.2, +21.3] & 38.3 & 87.5 & 63.2 & +0.7 & 0.92 \\
+Loop guard & 21.7 & +0.4 [-1.1, +1.9] & 18.3 & 96.9 & 64.4 & +1.9 & 0.93 \\
+Redacted + guard & 36.0 & +14.9 [+8.2, +21.3] & 37.5 & 87.5 & 62.3 & -0.2 & 0.96 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,41 @@
+# SECONDARY (optional) - single-turn failure taxonomy + cheap fixes on BFCL cases.
+# Gives context for the main study (backfire.yaml): which mistakes small models make in the first place.
+# Recommended: run on a GPU (Google Colab T4 is enough). See README for time estimates.
+name: main
+
+data:
+  seed: 0
+  per_category:
+    simple_python: 50
+    multiple: 50
+    parallel: 40
+    irrelevance: 50
+    live_simple: 40
+    live_multiple: 40
+
+generation:
+  num_ctx: 8192
+  num_predict: 512
+  temperature: 0.0
+  seed: 42
+  timeout_s: 600
+
+# Tags must exist on https://ollama.com/library . `python scripts/00_check_setup.py --pull` downloads them.
+# native_tools: does the model support Ollama's native `tools` field? (00_check_setup.py tells you)
+# think: false  -> turns off the "thinking" mode of reasoning models such as Qwen3.
+models:
+  - {tag: "qwen2.5:1.5b", label: "Qwen2.5-1.5B", native_tools: true}
+  - {tag: "qwen2.5:3b",   label: "Qwen2.5-3B",   native_tools: true}
+  - {tag: "qwen2.5:7b",   label: "Qwen2.5-7B",   native_tools: true}
+  - {tag: "llama3.2:1b",  label: "Llama3.2-1B",  native_tools: true}
+  - {tag: "llama3.2:3b",  label: "Llama3.2-3B",  native_tools: true}
+  - {tag: "qwen3:4b-q4_K_M",     label: "Qwen3-4B",     native_tools: true, think: false}
+  - {tag: "gemma3:4b",    label: "Gemma3-4B",    native_tools: false}
+  - {tag: "phi4-mini",    label: "Phi4-mini-3.8B", native_tools: true}
+
+strategies: [baseline, json_mode, constrained_envelope, constrained_strict, retry, self_check, envelope_retry, native]
+templates: [0]
+max_retries: 2
+
+multistep:
+  enabled: false        # the agent experiment has its own config (backfire.yaml)

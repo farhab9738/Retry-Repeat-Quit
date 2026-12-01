@@ -1,0 +1,22 @@
+# QUANTIZATION - same model, different precision (4-bit vs 8-bit vs 16-bit).
+# Check the exact tags on https://ollama.com/library/qwen2.5/tags and .../llama3.2/tags
+name: quant
+
+data:
+  seed: 0
+  per_category: {simple_python: 40, multiple: 40, parallel: 30, irrelevance: 40, live_simple: 30, live_multiple: 30}
+
+generation: {num_ctx: 8192, num_predict: 512, temperature: 0.0, seed: 42, timeout_s: 600}
+
+models:
+  - {tag: "qwen2.5:3b-instruct-q4_K_M",  label: "Qwen2.5-3B Q4_K_M"}
+  - {tag: "qwen2.5:3b-instruct-q8_0",    label: "Qwen2.5-3B Q8_0"}
+  - {tag: "qwen2.5:3b-instruct-fp16",    label: "Qwen2.5-3B FP16"}
+  - {tag: "llama3.2:3b-instruct-q4_K_M", label: "Llama3.2-3B Q4_K_M"}
+  - {tag: "llama3.2:3b-instruct-q8_0",   label: "Llama3.2-3B Q8_0"}
+  - {tag: "llama3.2:3b-instruct-fp16",   label: "Llama3.2-3B FP16"}
+
+strategies: [baseline, constrained_strict, retry]
+templates: [0]
+max_retries: 2
+multistep: {enabled: false}

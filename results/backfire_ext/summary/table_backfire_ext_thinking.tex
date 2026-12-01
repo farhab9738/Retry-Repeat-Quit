@@ -1,0 +1,15 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{RAF (\%)} & \multicolumn{2}{c}{Retry (\%)} & \multicolumn{2}{c}{Success (\%)} & \\
+Model & Condition & off & on & off & on & off & on & Empty (\%) \\
+\midrule
+qwen3:0.6b & Redacted call & 0.0 & 0.0 & 0.0 & 0.0 & 12.5 & 25.0 & 1.6 \\
+qwen3:0.6b & Verbatim (standard) & 0.0 & 12.5 & 100.0 & 75.0 & 8.3 & 27.1 & 1.3 \\
+qwen3:1.7b & Redacted call & 0.0 & 0.0 & 0.0 & 0.0 & 43.8 & 56.2 & 0.0 \\
+qwen3:1.7b & Verbatim (standard) & 0.0 & 0.0 & 0.0 & 0.0 & 43.8 & 68.8* & 0.0 \\
+qwen3:4b-q4\_K\_M & Redacted call & 6.2 & 0.0 & 58.3 & 25.0 & 87.5 & 79.2 & 0.0 \\
+qwen3:4b-q4\_K\_M & Verbatim (standard) & 0.0 & 0.0 & 33.3 & 16.7 & 93.8 & 77.1 & 0.0 \\
+qwen3:8b & Redacted call & 0.0 & 0.0 & 91.7 & 16.7 & 85.4 & 79.2 & 0.0 \\
+qwen3:8b & Verbatim (standard) & 0.0 & 0.0 & 33.3 & 16.7 & 75.0 & 77.1 & 0.0 \\
+\bottomrule
+\end{tabular}

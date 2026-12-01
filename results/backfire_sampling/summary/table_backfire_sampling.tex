@@ -1,0 +1,25 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Strategy & Success & Normal & Transient & Not found & Recov. & Loop & Steps \\
+\midrule
+Qwen2.5-3B & Verbatim (standard) & 58.3 & 75.0 & 50.0 & 58.3 & 50.0 & 20.8 & 4.4 \\
+ & Redacted call & 58.3 & 66.7 & 41.7 & 83.3 & 41.7 & 14.6 & 3.8 \\
+ & Loop guard & 64.6 & 75.0 & 50.0 & 83.3 & 50.0 & 16.7 & 4.1 \\
+ & Redacted + guard & 66.7 & 75.0 & 58.3 & 83.3 & 50.0 & 6.2 & 3.5 \\
+\midrule
+Qwen2.5-7B & Verbatim (standard) & 72.9 & 100.0 & 0.0 & 100.0 & 91.7 & 0.0 & 2.8 \\
+ & Redacted call & 70.8 & 100.0 & 8.3 & 91.7 & 83.3 & 0.0 & 2.9 \\
+ & Loop guard & 72.9 & 100.0 & 0.0 & 100.0 & 91.7 & 0.0 & 2.8 \\
+ & Redacted + guard & 70.8 & 100.0 & 8.3 & 91.7 & 83.3 & 0.0 & 2.9 \\
+\midrule
+Llama3.2-3B & Verbatim (standard) & 47.9 & 50.0 & 8.3 & 83.3 & 50.0 & 18.8 & 4.7 \\
+ & Redacted call & 39.6 & 50.0 & 0.0 & 75.0 & 33.3 & 43.8 & 5.9 \\
+ & Loop guard & 47.9 & 50.0 & 8.3 & 91.7 & 41.7 & 16.7 & 4.8 \\
+ & Redacted + guard & 33.3 & 50.0 & 0.0 & 50.0 & 33.3 & 50.0 & 6.0 \\
+\midrule
+Llama3.1-8B & Verbatim (standard) & 70.8 & 100.0 & 41.7 & 41.7 & 100.0 & 6.2 & 4.2 \\
+ & Redacted call & 81.2 & 100.0 & 91.7 & 33.3 & 100.0 & 12.5 & 4.9 \\
+ & Loop guard & 79.2 & 100.0 & 50.0 & 66.7 & 100.0 & 0.0 & 4.1 \\
+ & Redacted + guard & 77.1 & 100.0 & 91.7 & 16.7 & 100.0 & 16.7 & 5.1 \\
+\bottomrule
+\end{tabular}

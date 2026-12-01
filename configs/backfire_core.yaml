@@ -1,0 +1,35 @@
+# CORE VERSION of backfire.yaml - 6 models (2 families, 1B -> 8B). About 5 h on a Colab T4.
+# Results go to the SAME folder as backfire.yaml (name: backfire), so you can add the other models later.
+name: backfire
+
+data: {}
+
+generation:
+  num_ctx: 8192
+  num_predict: 384
+  temperature: 0.0          # greedy decoding (the original study also used greedy)
+  seed: 42
+  timeout_s: 600
+
+# params_b = parameters in billions (used for the size plot); family = line in the size plot.
+models:
+  - {tag: "qwen2.5:1.5b",  label: "Qwen2.5-1.5B",  params_b: 1.5,  family: "Qwen2.5", hf_id: "Qwen/Qwen2.5-1.5B-Instruct"}
+  - {tag: "qwen2.5:3b",    label: "Qwen2.5-3B",    params_b: 3.1,  family: "Qwen2.5", hf_id: "Qwen/Qwen2.5-3B-Instruct"}
+  - {tag: "qwen2.5:7b",    label: "Qwen2.5-7B",    params_b: 7.6,  family: "Qwen2.5", hf_id: "Qwen/Qwen2.5-7B-Instruct"}
+  - {tag: "llama3.2:1b",   label: "Llama3.2-1B",   params_b: 1.2,  family: "Llama3", hf_id: "meta-llama/Llama-3.2-1B-Instruct"}
+  - {tag: "llama3.2:3b",   label: "Llama3.2-3B",   params_b: 3.2,  family: "Llama3", hf_id: "meta-llama/Llama-3.2-3B-Instruct"}
+  - {tag: "llama3.1:8b",   label: "Llama3.1-8B",   params_b: 8.0,  family: "Llama3", hf_id: "meta-llama/Llama-3.1-8B-Instruct"}
+
+strategies: []
+
+multistep:
+  enabled: true
+  seed: 0
+  n_per_cell: 8            # 3 families x 4 variants x 8 = 96 tasks per condition
+  families: [currency, weather, salary]
+  variants: [normal, transient, not_found, recoverable]
+  strategies: [verbatim, placebo, redacted, no_repeat_instruction, loop_guard, redacted_guard]
+  max_steps: 8
+  loop_threshold: 3
+  record_probes: true      # keep the conversation at the first failure (verbatim) for 06_logprob_replay.py
+

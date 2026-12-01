@@ -1,0 +1,15 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Strategy & Success & Normal & Transient & Not found & Recov. & Loop & Steps \\
+\midrule
+Qwen2.5-1.5B & Verbatim (standard) & 37.5 & 33.3 & 0.0 & 83.3 & 33.3 & 0.0 & 2.2 \\
+ & Placebo error & 33.3 & 50.0 & 0.0 & 66.7 & 16.7 & 0.0 & 2.2 \\
+ & Redacted call & 29.2 & 50.0 & 0.0 & 50.0 & 16.7 & 0.0 & 2.2 \\
+ & Loop guard & 37.5 & 50.0 & 0.0 & 83.3 & 16.7 & 0.0 & 2.2 \\
+\midrule
+Llama3.2-3B & Verbatim (standard) & 50.0 & 50.0 & 0.0 & 100.0 & 50.0 & 20.8 & 4.2 \\
+ & Placebo error & 29.2 & 50.0 & 0.0 & 66.7 & 0.0 & 12.5 & 4.0 \\
+ & Redacted call & 54.2 & 66.7 & 33.3 & 66.7 & 50.0 & 29.2 & 5.1 \\
+ & Loop guard & 50.0 & 66.7 & 0.0 & 83.3 & 50.0 & 25.0 & 4.6 \\
+\bottomrule
+\end{tabular}
